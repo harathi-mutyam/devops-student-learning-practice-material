@@ -448,11 +448,6 @@ id
 # Output:
 uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu),27(sudo)
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
-
 cat /etc/passwd
 # Purpose: Displays user account information.
 # Output:
@@ -557,11 +552,6 @@ id harathi
 # Output:
 uid=1001(harathi) gid=1001(harathi) groups=1001(harathi)
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
-
 id harathi
 # Purpose: Verifies harathi's user and group information.
 # Output:
@@ -656,10 +646,7 @@ whoami
 # Output:
 ubuntu
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
+
 ````
 #### Switching Between Normal User and Root User
 ````bash
@@ -729,10 +716,6 @@ sudo -i
 # Output:
 root@ip-172-31-43-34:~#
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
 
 sudo -i
 # Purpose: Opens a root login shell.
@@ -761,10 +744,6 @@ who
 # Output:
 ubuntu   pts/0   2026-12-26 10:00 (192.0.2.10)
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
 
 whoami
 # Purpose: Displays the currently logged-in username.
@@ -790,10 +769,6 @@ Username         Port     From             Latest
 root                                       **Never logged in**
 ubuntu           pts/0    192.0.2.10       Fri Dec 26 10:00:00 +0100 2026
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
 ````
 #### Creating Multiple Users and Managing Groups
 ````bash
@@ -909,11 +884,6 @@ sudo -iu mouni
 # Output:
 mouni@ip-172-31-43-34:~$
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
-
 sudo -i
 # Purpose: Opens a root login shell.
 # Output:
@@ -985,11 +955,6 @@ ls -l /etc/sudoers
 # Output:
 -r--r----- 1 root root 1714 Dec 20 09:00 /etc/sudoers
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
-
 vim visudo
 # Purpose: Opens or creates a file named visudo in the current directory.
 # Output:
@@ -1029,10 +994,6 @@ sudo visudo -c
 /etc/sudoers: parsed OK
 /etc/sudoers.d/README: parsed OK
 
-clear
-# Purpose: Clears the terminal screen.
-# Output:
-# Terminal screen cleared.
 
 sudo visudo -f /etc/sudoers.d/jassu
 # Purpose: Safely creates or edits a separate sudoers file for jassu.
