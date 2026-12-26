@@ -174,13 +174,16 @@ cat app.log
 
 less app.log
 # Purpose: Views the log file page by page.
+# Navigation:
+# Space     - Next page
+# b         - Previous page
+# Enter     - Next line
+# k         - Previous line
+# j         - Next line
+# g         - Beginning of file
+# G         - End of file
+# q         - Quit
 
-at app.log
-# Purpose: Attempts to use the at command to schedule a task.
-# Output:
-# at: invalid time specification
-# Note: at is used to schedule commands for a future time, not to view files.
-# Use cat app.log or less app.log to view a file.
 
 cat app.log
 # Purpose: Displays the complete contents of app.log.
