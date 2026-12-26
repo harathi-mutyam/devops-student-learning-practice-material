@@ -99,22 +99,6 @@ A system administrator uses these files to understand how user accounts are conf
 
 **Authentication** is the process of verifying the identity of a user before allowing access to a Linux system.
 
-For example, when a developer connects to an EC2 Linux server using SSH, the system verifies the user's credentials before providing access.
-
-### Common authentication methods
-
-1. **Password authentication:** The user provides a username and password.
-2. **SSH key authentication:** The user connects using a private key that matches an authorized public key.
-3. **Other authentication methods:** Organizations may use centralized identity services or multi-factor authentication.
-
-### Important concepts
-
-- Every user should have an individual account.
-- Users should protect their passwords and private keys.
-- Regular users can normally change their own passwords.
-- Administrators can reset passwords for other users.
-- Password policies can control complexity, expiration and reuse.
-- Accounts that are no longer required should be disabled or removed according to organizational policy.
 
 ### Real-world example
 
@@ -502,6 +486,7 @@ Before deploying the application, the DevOps engineer checks the installed Pytho
 
 
 # Linux System Administration – Today's Practical Commands
+
 #### Subtitle: User Management, Directory Management, APT Package Management, Root Access, Groups, Sudoers, and Nginx Service Management
 
 ### Checking Users and User Creation
