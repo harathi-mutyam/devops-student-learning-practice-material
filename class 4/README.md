@@ -26,6 +26,390 @@
 19. `cp` – Copies files.
 20. `cp -r` – Copies directories recursively.
 
+# Vim Editor – Create and Edit Files
+
+Vim is a powerful text editor used in Linux to create, edit, and modify files. It is commonly used by DevOps engineers to edit configuration files, scripts, YAML files, Dockerfiles, and application files on Linux servers.
+
+**Important:** Press `Esc` to return to Normal Mode from Insert or Visual Mode.
+
+## 8.1 Open a file
+
+### Synatax
+
+**vim filename**
+
+````bash
+vim student.txt
+````
+If the file does not exist, Vim opens a new buffer. The file is created when you save it.
+
+### 8.2 Understand Vim modes
+
+Vim has three important modes
+
+### 1. Normal mode
+
+**Press esc** to enter command mode.
+
+Used for navigation, deleting text, copying text, and other editor operations.
+
+### 2. Insert Mode
+
+Used to type or modify text.
+
+**Press i** to enter insert mode.
+
+### 3. Command-Line Mode
+
+Used to save, quit, and execute editor commands.
+
+**press :**  Enter Command-Line Mode
+
+example: 
+
+**:wq** – Save and exit
+
+### 4. Visual Mode
+
+Select text or lines
+
+**press v**  Enter Visual Mode
+
+# 2. Open or Create a File
+
+```bash
+vim student.txt
+```
+This opens the Vim editor. If the file does not exist, Vim creates it when you save it.
+
+copy the below content press i and right click and paste it
+
+```bash
+Student Name: Rahul
+Course: AWS and DevOps
+Operating System: Linux Ubuntu
+
+Learning Topics:
+Linux Commands
+AWS Cloud
+Git and GitHub
+Docker
+Kubernetes
+Jenkins
+Terraform
+Ansible
+CI/CD Pipeline
+
+Practical Projects:
+AWS EC2 Deployment
+Docker Container Setup
+Kubernetes Application Deployment
+Jenkins CI/CD Pipeline
+
+Status: Learning DevOps
+Goal: Become a DevOps Engineer
+
+```
+**press esc key** **:wq!** to save the file 
+
+          1. Normal Mode: Vim opens in Normal Mode by default.
+          2. Insert Mode: Press i and type Welcome to Linux.
+          3. Normal Mode: Press Esc.
+          4. Visual Mode: Press v and use arrow keys to select characters.
+          5. Normal Mode: Press Esc again.
+          6. Command-Line Mode: Type :wq and press Enter to save and exit.
+
+# 3. Cursor Navigation Commands
+
+These commands are used to move the cursor within a file.
+
+**Press `Esc` before executing these Normal Mode commands.**
+
+| Command | Description |
+|---|---|
+| `gg` | Move cursor to beginning of file |
+| `G` | Move cursor to end of file |
+| `w` | Move forward word by word |
+| `b` | Move backward word by word |
+| `0` | Move to beginning of line |
+| `$` | Move to end of line |
+| `h` | Move cursor left |
+| `j` | Move cursor down |
+| `k` | Move cursor up |
+| `l` | Move cursor right |
+| `10G` | Move to line number 10 |
+| `5j` | Move down 5 lines |
+| `5k` | Move up 5 lines |
+
+### Examples
+
+```vim
+gg
+```
+Move cursor to the beginning of the file.
+
+```vim
+G
+```
+Move cursor to the end of the file.
+
+```vim
+w
+```
+Move forward word by word.
+
+```vim
+b
+```
+Move backward word by word.
+
+```vim
+0
+```
+Move to the beginning of the current line.
+
+```vim
+$
+```
+Move to the end of the current line.
+
+# 4. Display Line Numbers
+
+| Command | Description |
+|---|---|
+| `:set number` | Display line numbers |
+| `:set nonumber` | Hide line numbers |
+| `:set nu` | Display line numbers (short form) |
+
+### Example
+
+```vim
+:set number
+```
+
+Displays line numbers in the Vim editor.
+
+# 5. Insert Mode Commands
+
+These commands are used to insert text into a file.
+
+| Command | Description |
+|---|---|
+| `i` | Insert text before cursor |
+| `a` | Insert text after cursor |
+| `A` | Move to end of line and enter Insert Mode |
+| `I` | Move to beginning of line and enter Insert Mode |
+| `o` | Create a new line below and enter Insert Mode |
+| `O` | Create a new line above and enter Insert Mode |
+
+### Examples
+
+**1. Insert text before cursor**
+
+```vim
+i
+```
+
+**2. Insert text after cursor**
+
+```vim
+a
+```
+
+**3. Move to end of line and enter Insert Mode**
+
+```vim
+A
+```
+
+**4. Create a new line below**
+
+```vim
+o
+```
+
+**5. Create a new line above**
+
+```vim
+O
+```
+
+# 6. Delete Commands
+
+These commands are used to delete characters, words, and lines.
+
+| Command | Description |
+|---|---|
+| `x` | Delete one character |
+| `dd` | Delete current line |
+| `2dd` | Delete two lines |
+| `dw` | Delete from cursor to the beginning of the next word |
+| `D` | Delete from cursor to end of line |
+| `:%d` | Delete all lines in the file |
+
+### Examples
+
+**Delete one character**
+
+```vim
+x
+```
+
+**Delete current line**
+
+```vim
+dd
+```
+
+**Delete two lines**
+
+```vim
+2dd
+```
+
+**Delete all lines**
+
+```vim
+:%d
+```
+
+# 7. Copy and Paste Commands
+
+These commands are used to copy and paste text.
+
+| Command | Description |
+|---|---|
+| `yy` | Copy current line |
+| `2yy` | Copy two lines |
+| `p` | Paste below the current line |
+| `P` | Paste above the current line |
+
+### Example
+
+1. Move to the `Welcome to AWS` line.
+2. Press `yy` to copy the current line.
+3. Move to another line.
+4. Press `p` to paste below the current line.
+
+# 8. Undo and Redo Commands
+
+These commands help reverse or restore changes.
+
+| Command | Description |
+|---|---|
+| `u` | Undo the last change |
+| `Ctrl + r` | Redo the undone change |
+
+### Examples
+
+**Undo the last change**
+
+```vim
+u
+```
+
+**Redo the change**
+
+```text
+Ctrl + r
+```
+
+# 9. Search Commands
+
+These commands are used to search for specific words or text inside a file.
+
+| Command | Description |
+|---|---|
+| `/Docker` | Search forward for Docker |
+| `?Docker` | Search backward for Docker |
+| `n` | Move to next matching result |
+| `N` | Move to previous matching result |
+
+### Examples
+
+**Search for Docker**
+
+```vim
+/Docker
+```
+
+Press `Enter`.
+
+**Next matching result**
+
+```vim
+n
+```
+
+**Previous matching result**
+
+```vim
+N
+```
+
+# 10. Mouse Settings in Vim
+
+These commands are used to enable or disable mouse support in Vim.
+
+| Command | Description |
+|---|---|
+| `:set mouse=` | Disable mouse support |
+| `:set mouse=a` | Enable mouse support in all modes |
+
+### Examples
+
+**1. Disable mouse support**
+
+```vim
+:set mouse=
+```
+
+**2. Enable mouse support**
+
+```vim
+:set mouse=a
+```
+
+# 11. Save and Exit Commands
+
+These commands are used to save changes and exit the Vim editor.
+
+| Command | Explanation |
+|---|---|
+| `:w` | Save file |
+| `:q` | Quit editor |
+| `:wq` | Save and quit |
+| `:x` | Save and quit if changes exist |
+| `:q!` | Exit without saving |
+| `:wq!` | Force save and quit, subject to permissions |
+
+### Examples
+
+**Save file**
+
+```vim
+:w
+```
+
+**Quit editor**
+
+```vim
+:q
+```
+
+**Save and quit**
+
+```vim
+:wq
+```
+
+**Exit without saving**
+
+```vim
+:q!
+```
+
+
 **Environment:** Ubuntu Linux on AWS EC2
 
 ## 1. Create a Directory and Prepare Sample Files
