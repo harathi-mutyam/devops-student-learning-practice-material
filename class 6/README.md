@@ -1,8 +1,7 @@
 # Class 6 - part 1: Linux System Administration
 
-**Subtitle:** Root Access, Sudo, Privilege Escalation, APT Package Management and Service Management
+### Root Access, Sudo, Privilege Escalation, APT Package Management and Service Management
 
-**Level:** Beginner to DevOps  
 **Environment:** Ubuntu Linux on AWS EC2
 
 ## 1. Introduction to Linux System Administration
