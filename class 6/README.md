@@ -1,3 +1,402 @@
+# Linux System Adminstration Theory part
+# Class 7: Linux System Administration – Theory Notes
+
+**Reference Notes | Beginner to DevOps Level**
+
+## Introduction to Linux System Administration
+
+Linux System Administration means managing, configuring, maintaining and monitoring a Linux operating system.
+
+A Linux System Administrator is responsible for ensuring that a Linux server works properly, remains secure and is available to users and applications.
+
+In real-world organizations, system administrators manage:
+
+- User accounts and access permissions.
+- Groups and administrative privileges.
+- Files, directories and storage.
+- Software installation and updates.
+- Server security and availability.
+
+The following concepts explain the responsibilities of a Linux system administrator.
+
+---
+
+## 1. Linux User Management
+
+Linux is a **multi-user operating system**. This means multiple users can access the same Linux server using their own accounts.
+
+Each user has a separate identity and can have different permissions depending on their responsibilities.
+
+For example, in a company:
+
+- Developers access application files.
+- Testers access testing environments.
+- Administrators manage the complete server.
+- Application service accounts run applications in the background.
+
+### Important concepts
+
+- **Username:** The name used to identify a user on the Linux system.
+- **UID (User ID):** A unique numerical identification number assigned to each user.
+- **Home directory:** The personal directory where a user stores files and configuration settings. For regular users, it is commonly located under `/home`.
+- **Login shell:** The command-line environment provided to a user after login.
+- **User account:** Contains details such as username, UID, primary group, home directory and login shell.
+
+### Real-world example
+
+Suppose a company has ten developers working on one Linux server. Instead of sharing one account, the administrator creates ten individual user accounts.
+
+Each developer can log in separately and access the resources permitted to them.
+
+### System administrator's responsibility
+
+- Create accounts for authorized employees.
+- Assign appropriate access permissions.
+- Disable accounts when users no longer require access.
+- Remove unnecessary accounts.
+- Maintain secure user access.
+
+---
+
+## 2. Linux User Information Files
+
+Linux maintains user and group information in specific system configuration files.
+
+These files help the operating system identify users, manage passwords and control group membership.
+
+### Important files
+
+| File | Purpose |
+|---|---|
+| `/etc/passwd` | Stores basic information about user accounts, such as username, UID, GID, home directory and login shell. |
+| `/etc/shadow` | Stores password hashes and password aging information. Access is restricted. |
+| `/etc/group` | Stores group names, group IDs and supplementary group membership information. |
+| `/etc/gshadow` | Stores protected group administration and password information. |
+
+### Understanding `/etc/passwd`
+
+Each user has an entry in this file.
+
+A typical entry contains:
+
+- Username
+- Password placeholder
+- User ID
+- Primary Group ID
+- User information
+- Home directory
+- Login shell
+
+**Important:** The `/etc/passwd` file normally does not contain actual passwords. The password field generally contains `x`, indicating that password information is stored separately in `/etc/shadow`.
+
+### Why are these files important?
+
+A system administrator uses these files to understand how user accounts are configured and to troubleshoot login, authentication and group membership problems.
+
+---
+
+## 3. User Authentication and Password Management
+
+**Authentication** is the process of verifying the identity of a user before allowing access to a Linux system.
+
+For example, when a developer connects to an EC2 Linux server using SSH, the system verifies the user's credentials before providing access.
+
+### Common authentication methods
+
+1. **Password authentication:** The user provides a username and password.
+2. **SSH key authentication:** The user connects using a private key that matches an authorized public key.
+3. **Other authentication methods:** Organizations may use centralized identity services or multi-factor authentication.
+
+### Important concepts
+
+- Every user should have an individual account.
+- Users should protect their passwords and private keys.
+- Regular users can normally change their own passwords.
+- Administrators can reset passwords for other users.
+- Password policies can control complexity, expiration and reuse.
+- Accounts that are no longer required should be disabled or removed according to organizational policy.
+
+### Real-world example
+
+A new employee joins a company and needs access to a Linux server.
+
+The administrator creates an account and provides the appropriate authentication method and permissions.
+
+When the employee leaves the organization, the administrator revokes the access.
+
+### System administrator's responsibility
+
+Maintain secure authentication, manage password policies and ensure that only authorized users can access the server.
+
+---
+
+## 4. Linux User and Group Relationship
+
+Linux uses **users and groups** to manage access to files, directories and other resources.
+
+A user represents an individual account. A group represents a collection of users.
+
+Instead of assigning permissions separately to every user, administrators can assign permissions to a group.
+
+### Important concepts
+
+- **UID:** Unique numerical identification of a user.
+- **GID:** Numerical identification of a group.
+- **Primary group:** The main group associated with a user. Files created by the user normally inherit this group as their group ownership.
+- **Secondary groups:** Additional groups that provide the user with access to resources.
+- **Group membership:** Defines which groups a user belongs to.
+
+### Real-world example
+
+Suppose an organization has five developers who need access to the same application directory.
+
+The administrator creates a `developers` group and adds all five users to that group.
+
+The administrator then grants the required directory permissions to the group.
+
+All five developers can access the directory according to those permissions.
+
+### Why are groups important?
+
+- Simplify permission management.
+- Avoid assigning permissions individually.
+- Make team-based access easier.
+- Help administrators manage large numbers of users.
+
+**System administrator's responsibility:** Organize users into appropriate groups and provide only the access required for their jobs.
+
+---
+
+## 5. Linux Directory Management
+
+Linux uses a **hierarchical filesystem structure** to organize files and directories.
+
+The top-level directory is called the root directory, represented by `/`.
+
+All other directories and files exist under this root directory.
+
+Unlike Windows, Linux does not organize its filesystem using drive letters such as C: or D:.
+
+### Important Linux directories
+
+| Directory | Purpose |
+|---|---|
+| `/` | The top-level directory of the entire Linux filesystem. |
+| `/home` | Contains home directories of regular users. |
+| `/root` | Home directory of the root user. |
+| `/etc` | Contains system-wide configuration files. |
+| `/bin` | Contains essential command binaries. On modern Ubuntu systems, this is commonly linked to `/usr/bin`. |
+| `/usr/bin` | Contains many installed user commands and application binaries. |
+| `/var` | Stores data that changes during system operation, such as logs, caches and application data. |
+| `/tmp` | Stores temporary files. |
+| `/opt` | Commonly used for additional or third-party application software. |
+| `/dev` | Contains device files representing hardware and virtual devices. |
+
+### Real-world example
+
+Suppose a company deploys a web application on an Ubuntu server.
+
+The administrator may organize the application files under a dedicated application directory, store configuration files in suitable configuration locations and monitor application logs under the appropriate log directory.
+
+### System administrator's responsibility
+
+- Maintain an organized directory structure.
+- Provide correct ownership and permissions.
+- Protect important system directories.
+- Monitor directory and filesystem usage.
+- Keep application data organized and backed up.
+
+---
+
+## 6. Root User and Administrator Privileges
+
+Linux has a special administrative account called **root**.
+
+The root user has extensive privileges and can perform almost all administrative operations on the operating system.
+
+A regular user has limited permissions and cannot normally modify protected system files or perform administrative tasks.
+
+### Important concepts
+
+**Regular user:**
+
+- Used for normal daily activities.
+- Has limited permissions.
+- Can access files and resources permitted to that user.
+
+**Root user:**
+
+- Has administrative privileges.
+- Can create and remove user accounts.
+- Can install software.
+- Can modify system configuration.
+- Can manage services and system resources.
+
+**sudo:**
+
+Allows an authorized user to execute commands with elevated privileges without permanently working as the root user.
+
+**Root shell:**
+
+An administrative command-line session where commands are executed with root privileges.
+
+**Login shell:**
+
+A shell started as a login session. It loads the target user's login environment, including relevant environment variables and normally their home directory.
+
+### Why should we avoid using root all the time?
+
+Using root for every operation is risky.
+
+For example, accidentally deleting an important system directory as root can damage the operating system.
+
+### Real-world example
+
+A developer normally works using a regular account. When software installation or system configuration is required, the developer uses authorized administrative privileges.
+
+### Best practice
+
+Use a regular account for everyday work and obtain root privileges only when necessary.
+
+---
+
+## 7. Linux Sudo Configuration
+
+Linux provides the **sudo mechanism** to control which users are allowed to perform administrative operations.
+
+Administrators can define which users can execute commands, which privileges they receive and which target users they can act as.
+
+The main sudo configuration is maintained in `/etc/sudoers`.
+
+Additional configuration files can be maintained under `/etc/sudoers.d/`.
+
+### Important concepts
+
+- **sudoers file:** Defines rules for administrative access.
+- **visudo:** A utility used to safely edit sudo configuration and check its syntax.
+- **sudo group:** On Ubuntu, members of this group are commonly granted administrative access through the default sudoers configuration.
+- **Syntax validation:** Checks whether sudo configuration files contain valid rules.
+- **Least privilege:** Gives each user only the permissions required to perform their responsibilities.
+
+### Real-world example
+
+Suppose a company has a developer who needs to restart an application service.
+
+The administrator may configure suitable permissions for that operation instead of providing unrestricted root access.
+
+### Why is sudo configuration important?
+
+Incorrect sudo configuration can prevent authorized users from obtaining administrative privileges.
+
+It can also accidentally grant excessive permissions to unauthorized users.
+
+### System administrator's responsibility
+
+- Review administrative access regularly.
+- Grant permissions only to authorized users.
+- Use `visudo` when modifying sudo configuration.
+- Validate configuration changes.
+- Follow the principle of least privilege.
+
+---
+
+## 8. Linux Package Management
+
+Linux software is distributed through **packages**.
+
+A package contains an application and the files required to install and run it.
+
+Ubuntu uses the **APT (Advanced Package Tool)** package management system to manage software.
+
+APT communicates with configured software repositories to find, download and install packages.
+
+### Important concepts
+
+**Package:**
+
+A software unit that can be installed on a Linux system.
+
+**Package repository:**
+
+A software source from which Linux downloads available packages.
+
+**Package index:**
+
+Information about available packages, including their names and versions.
+
+**Installation:**
+
+The process of adding software to the operating system.
+
+**Update:**
+
+Refreshes the local package index so the system knows about the latest available package information.
+
+**Upgrade:**
+
+Installs newer available versions of already installed packages.
+
+**Removal:**
+
+Uninstalls software from the system. Depending on the removal method, configuration files may remain.
+
+**Dependency:**
+
+Another package required for an application to work correctly.
+
+### Common software used by Linux administrators
+
+| Software | Purpose |
+|---|---|
+| Nginx | Web server and reverse proxy. |
+| Git | Version control system. |
+| Curl | Transfers data using URLs. |
+| Wget | Downloads files from the internet. |
+| Htop | Interactive process monitoring tool. |
+| Lsof | Displays open files and associated processes. |
+
+### Real-world example
+
+A DevOps engineer prepares a new Ubuntu server for application deployment.
+
+The engineer installs Git to manage source code, Nginx to serve the application and other required tools for administration.
+
+### System administrator's responsibility
+
+- Install required software.
+- Keep software and security updates current.
+- Remove unnecessary packages.
+- Manage package dependencies.
+- Verify installed software versions.
+
+---
+
+## 9. Software Version Checking
+
+Every software application has a version that identifies its particular release.
+
+For example, Git, Nginx, Python and Docker have different versions.
+
+Version checking is important before installing, configuring or deploying applications.
+
+### Why is version checking important?
+
+1. **Compatibility:** Applications may require specific software versions.
+2. **Troubleshooting:** Helps identify problems caused by incompatible versions.
+3. **Verification:** Confirms that software was installed successfully.
+4. **Security:** Helps identify outdated versions that may contain known vulnerabilities.
+5. **Deployment:** Ensures development and production environments use compatible software.
+
+### Real-world example
+
+Suppose an application requires a particular Python version.
+
+Before deploying the application, the DevOps engineer checks the installed Python version to ensure that the server supports the application.
+
+**System administrator's responsibility:** Maintain supported software versions and plan upgrades without affecting running applications.
+
+
+
 # Linux System Administration – Today's Practical Commands
 #### Subtitle: User Management, Directory Management, APT Package Management, Root Access, Groups, Sudoers, and Nginx Service Management
 
