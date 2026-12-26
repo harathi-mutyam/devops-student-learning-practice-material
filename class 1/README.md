@@ -2,6 +2,28 @@
 
 ### Directory Creation, File Management, Linux Navigation, Relative Paths and Nested Directories
 
+## Important Commands
+
+| Command | Purpose |
+|---|---|
+| `mkdir` | Create directories |
+| `mkdir -p` | Create nested directories |
+| `ls` | List files and directories |
+| `ls -a` | Show hidden files |
+| `ls -l` | Show detailed file information |
+| `ls -la` | Show all files with details |
+| `ls -ls` | Show file sizes in blocks and detailed information |
+| `cd` | Change directory |
+| `cd ..` | Move to parent directory |
+| `cd ~` | Move to home directory |
+| `pwd` | Show current directory |
+| `touch` | Create empty files |
+| `rm` | Delete files |
+| `mv` | Move or rename files |
+| `cat` | Display file contents |
+| `clear` | Clear terminal screen |
+| `history` | Display command history |
+
 **Environment:** Ubuntu Linux on AWS EC2
 
 ## 1. Directory Creation and Listing
@@ -492,24 +514,4 @@ history
 # Output:
 # Displays previously executed commands with command numbers.
 ```
-## Important Command Options – Quick Revision
 
-| Command | Purpose |
-|---|---|
-| `mkdir` | Create directories |
-| `mkdir -p` | Create nested directories |
-| `ls` | List files and directories |
-| `ls -a` | Show hidden files |
-| `ls -l` | Show detailed file information |
-| `ls -la` | Show all files with details |
-| `ls -ls` | Show file sizes in blocks and detailed information |
-| `cd` | Change directory |
-| `cd ..` | Move to parent directory |
-| `cd ~` | Move to home directory |
-| `pwd` | Show current directory |
-| `touch` | Create empty files |
-| `rm` | Delete files |
-| `mv` | Move or rename files |
-| `cat` | Display file contents |
-| `clear` | Clear terminal screen |
-| `history` | Display command history |
