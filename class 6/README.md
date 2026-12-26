@@ -1038,13 +1038,27 @@ sudo visudo -f /etc/sudoers.d/jassu
 # Purpose: Safely creates or edits a separate sudoers file for jassu.
 # Output:
 # Opens the configured text editor.
-# Example content:
-# jassu ALL=(ALL:ALL) ALL
 
-sudo chmod 0400 /etc/sudoers.d/jassu
-# Purpose: Sets read-only permissions for the owner.
-# Output:
-# No output if successful.
+````
+**Add the following configuration by typing or paste it**
+
+### Example content:
+
+jassu ALL=(ALL:ALL) ALL
+
+**Explanation:**
+    - jassu – Specifies the username.
+    - First ALL – Applies to all hosts.
+    - (ALL:ALL) – Allows execution as any user and group.
+    - Last ALL – Allows execution of all commands.
+    
+**Save and exit if the editor is nano editor**
+````text
+Ctrl + O    # Save the file
+Enter       # Confirm the filename
+Ctrl + X    # Exit the editor
+````
+````bash
 
 sudo visudo -c
 # Purpose: Validates the sudoers configuration.
