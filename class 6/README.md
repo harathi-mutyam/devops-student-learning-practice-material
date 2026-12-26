@@ -1,5 +1,5 @@
 # Linux System Adminstration Theory part
-# Class 7: Linux System Administration – Theory Notes
+# Class 6: Linux System Administration – Theory Notes
 
 **Reference Notes | Beginner to DevOps Level**
 
@@ -243,6 +243,110 @@ An administrative command-line session where commands are executed with root pri
 **Login shell:**
 
 A shell started as a login session. It loads the target user's login environment, including relevant environment variables and normally their home directory.
+
+
+### Understanding User Switching and Root Access
+
+Linux provides different ways to switch between users and obtain administrative privileges.
+
+A system administrator should understand the difference between `sudo`, `su`, and the different sudo shell options.
+
+#### 1. sudo -i – Login Shell as Root
+
+This starts a login shell as the root user.
+
+**What happens?**
+
+- Switches the current user to root.
+- Loads the root user's login environment.
+- Changes the working directory to the root user's home directory (`/root`).
+- Provides an interactive root shell.
+
+**When is it used?**
+
+When an administrator needs to perform multiple administrative operations in a root login session.
+
+#### 2. sudo -s – Root Shell
+
+This starts an interactive shell with root privileges.
+
+**What happens?**
+
+- Switches the effective user to root.
+- Starts an interactive shell.
+- Normally retains the current working directory.
+- Does not provide the same full login environment as `sudo -i`.
+
+**When is it used?**
+
+When an administrator needs a temporary root shell without starting a full root login environment.
+
+#### 3. sudo -iu username – Login Shell as Another User
+
+This starts a login shell as the specified user.
+
+**What happens?**
+
+- Switches to the specified user.
+- Loads that user's login environment.
+- Changes the working directory to that user's home directory.
+- Provides an interactive shell as that user.
+
+**Real-world example:**
+
+Suppose a Linux administrator creates accounts for developers named `jassu` and `mouni`.
+
+The administrator can switch to each account to verify its environment, home directory and access permissions.
+
+**When is it used?**
+
+When an administrator needs to test an application or verify permissions from another user's perspective.
+
+#### 4. su – Switch User
+
+The `su` command means **Substitute User** (also commonly called Switch User).
+
+It allows one user to switch to another user account.
+
+If no username is specified, it normally attempts to switch to root.
+
+**Important concepts:**
+
+- `su username` switches to the specified user but normally keeps much of the current environment and working directory.
+- `su - username` starts a login shell and loads the target user's login environment.
+- Switching to another user's account generally requires that user's password.
+- Switching to root using `su` normally requires the root password.
+- On Ubuntu, the root account is commonly locked for direct password login by default. Therefore, `sudo` is commonly used for administrative access.
+
+### Difference Between sudo -i, sudo -s, sudo -iu and su
+
+| Command | Purpose | Login environment | Working directory |
+|---|---|---|---|
+| `sudo -i` | Opens a root login shell. | Root login environment | `/root` |
+| `sudo -s` | Opens a root shell. | Not a full login environment | Normally remains unchanged |
+| `sudo -iu username` | Opens a login shell as another user. | Target user's login environment | Target user's home |
+| `su username` | Switches to another user. | Normally retains much of the current environment | Normally remains unchanged |
+| `su - username` | Switches to another user with a login shell. | Target user's login environment | Target user's home |
+| `su` | Attempts to switch to root. | Normally retains much of the current environment | Normally remains unchanged |
+| `su -` | Starts a root login shell. | Root login environment | `/root` |
+
+**Important:** The exact shell and environment behavior can depend on the target user's shell configuration and system settings.
+
+### Understanding sudo and su
+
+**sudo:**
+
+- Runs commands or starts a shell with elevated privileges.
+- Uses the current user's sudo authorization.
+- Commonly used on Ubuntu servers.
+- Does not require the root password when the user is authorized and the configured authentication requirements are satisfied.
+
+**su:**
+
+- Switches to another user account.
+- Normally authenticates using the target user's password.
+- Does not automatically grant administrative privileges unless the target account has them.
+
 
 ### Why should we avoid using root all the time?
 
