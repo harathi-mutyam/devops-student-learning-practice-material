@@ -1,488 +1,398 @@
-# Linux System Adminstration Theory part
-# Class 6: Linux System Administration – Theory Notes
+# Class 6 - part 1: Linux System Administration
 
-**Reference Notes | Beginner to DevOps Level**
+**Subtitle:** Root Access, Sudo, Privilege Escalation, APT Package Management and Service Management
 
-## Introduction to Linux System Administration
+**Level:** Beginner to DevOps  
+**Environment:** Ubuntu Linux on AWS EC2
 
-Linux System Administration means managing, configuring, maintaining and monitoring a Linux operating system.
+## 1. Introduction to Linux System Administration
 
-A Linux System Administrator is responsible for ensuring that a Linux server works properly, remains secure and is available to users and applications.
+Linux System Administration is the process of managing, configuring, maintaining and monitoring a Linux operating system.
 
-In real-world organizations, system administrators manage:
+A Linux system administrator is responsible for:
 
-- User accounts and access permissions.
-- Groups and administrative privileges.
-- Files, directories and storage.
-- Software installation and updates.
-- Server security and availability.
+- Creating and managing user accounts.
+- Managing file and directory permissions.
+- Controlling administrator access.
+- Installing and updating software.
+- Managing system services.
+- Monitoring system resources.
+- Troubleshooting system problems.
 
-The following concepts explain the responsibilities of a Linux system administrator.
+**Real-time DevOps example:**
 
----
+A company hosts its application on an AWS EC2 Ubuntu server. A DevOps engineer may need to create developer accounts, install Nginx, configure permissions, start application services and investigate server issues.
 
-## 1. Linux User Management
+These activities are part of Linux system administration.
 
-Linux is a **multi-user operating system**. This means multiple users can access the same Linux server using their own accounts.
+## 2. Linux Users: Regular User and Root User
 
-Each user has a separate identity and can have different permissions depending on their responsibilities.
+Linux uses user accounts to control access to system resources.
 
-For example, in a company:
+There are two important types of users:
 
-- Developers access application files.
-- Testers access testing environments.
-- Administrators manage the complete server.
-- Application service accounts run applications in the background.
+### 2.1 Regular User
 
-### Important concepts
+A regular user is an account used for normal daily activities.
 
-- **Username:** The name used to identify a user on the Linux system.
-- **UID (User ID):** A unique numerical identification number assigned to each user.
-- **Home directory:** The personal directory where a user stores files and configuration settings. For regular users, it is commonly located under `/home`.
-- **Login shell:** The command-line environment provided to a user after login.
-- **User account:** Contains details such as username, UID, primary group, home directory and login shell.
+Examples include:
 
-### Real-world example
+- Developers accessing application files.
+- Employees working with Linux systems.
+- DevOps engineers managing application code.
 
-Suppose a company has ten developers working on one Linux server. Instead of sharing one account, the administrator creates ten individual user accounts.
+Regular users have limited permissions and cannot normally modify protected system files or perform administrative operations without authorization.
 
-Each developer can log in separately and access the resources permitted to them.
+### 2.2 Root User
 
-### System administrator's responsibility
+The root user is the Linux superuser and has User ID (UID) `0`.
 
-- Create accounts for authorized employees.
-- Assign appropriate access permissions.
-- Disable accounts when users no longer require access.
-- Remove unnecessary accounts.
-- Maintain secure user access.
+The root user has extensive privileges to manage the operating system, including:
 
----
+- Creating and deleting user accounts.
+- Installing and removing software.
+- Changing system configurations.
+- Managing file ownership and permissions.
+- Starting and stopping system services.
 
-## 2. Linux User Information Files
+**Important:** Root access must be handled carefully because incorrect commands can affect the entire operating system.
 
-Linux maintains user and group information in specific system configuration files.
+## 3. Understanding Sudo and Privilege Escalation
 
-These files help the operating system identify users, manage passwords and control group membership.
+### 3.1 What is sudo?
 
-### Important files
+`sudo` stands for **superuser do**.
 
-| File | Purpose |
-|---|---|
-| `/etc/passwd` | Stores basic information about user accounts, such as username, UID, GID, home directory and login shell. |
-| `/etc/shadow` | Stores password hashes and password aging information. Access is restricted. |
-| `/etc/group` | Stores group names, group IDs and supplementary group membership information. |
-| `/etc/gshadow` | Stores protected group administration and password information. |
+It allows an authorized user to execute commands with elevated privileges without permanently switching to the root account.
 
-### Understanding `/etc/passwd`
+For example, a regular user can perform administrative activities when permitted by the system's sudo configuration.
 
-Each user has an entry in this file.
+### 3.2 What is Privilege Escalation?
 
-A typical entry contains:
+Privilege escalation means obtaining higher permissions than the current user normally has.
+
+In Linux administration, an authorized user may temporarily obtain root privileges to perform administrative tasks.
+
+There are two important types:
+
+- **Authorized privilege escalation:** A system administrator grants appropriate permissions to users.
+- **Unauthorized privilege escalation:** A user or attacker attempts to obtain privileges without proper authorization.
+
+In DevOps environments, administrative privileges should follow the principle of least privilege. Users should receive only the permissions required for their responsibilities.
+
+### 3.3 Difference Between sudo, sudo -i and sudo -s
+
+Linux provides different ways to execute administrative commands or open an elevated shell.
+
+- **sudo command:** Executes one command with elevated privileges. After the command finishes, the user remains in the original session.
+- **sudo -i:** Starts a root login shell. It loads the root user's login environment and normally changes the working directory to `/root`.
+- **sudo -s:** Starts an interactive shell with root privileges. It generally retains the current working directory and more of the original user's environment.
+
+### 3.4 Understanding sudo -iu username
+
+This command starts a login shell as another specified user using sudo authorization.
+
+For example, an administrator can use it to enter a developer's login environment and verify the user's configuration.
+
+It normally loads the target user's login environment and changes to that user's home directory.
+
+### 3.5 Understanding su
+
+`su` stands for **substitute user**.
+
+It allows a user to switch to another Linux account.
+
+There are two common forms:
+
+- **su username:** Switches to the specified user without starting a full login environment. Much of the current environment and working directory is generally retained.
+- **su - username:** Starts a login shell for the specified user, loads the user's login environment and normally changes to that user's home directory.
+
+When `su` is used without a username, it attempts to switch to root.
+
+### 3.6 Difference Between sudo and su
+
+| Feature | sudo | su |
+|---|---|---|
+| Purpose | Execute commands with elevated privileges or open another user's shell | Switch to another user |
+| Authentication | Normally asks for the current user's password | Normally asks for the target user's password |
+| Permission | Requires sudo authorization | Requires authentication as the target user, subject to system policy |
+| Common usage | Administrative commands | User switching |
+
+**Ubuntu note:** The root account is commonly locked for direct password login by default. Therefore, Ubuntu administrators generally use sudo rather than directly switching to root with su.
+
+**Best practice:** Use individual sudo commands whenever possible. Avoid remaining in a root shell longer than necessary.
+
+## 4. Linux Login Sessions and User Information
+
+Linux provides information about user accounts, active login sessions and previous login activity.
+
+A system administrator should understand the difference between:
+
+- **Current user:** The account currently executing commands.
+- **Logged-in users:** Users who currently have active login sessions.
+- **Login activity:** Information about previous user logins.
+- **User identity:** The UID, primary group and supplementary groups associated with an account.
+
+These details are useful when investigating who is accessing a server and identifying which account is performing an activity.
+
+## 5. Linux User Administration
+
+User administration is the process of creating, modifying and managing Linux user accounts.
+
+A system administrator may create separate accounts for developers, testers, application administrators and other team members.
+
+### 5.1 User Creation
+
+When a new employee joins a company, the administrator creates a Linux account for that employee.
+
+A user account can contain:
 
 - Username
-- Password placeholder
-- User ID
-- Primary Group ID
-- User information
+- User ID (UID)
+- Primary group
 - Home directory
 - Login shell
+- Authentication information
 
-**Important:** The `/etc/passwd` file normally does not contain actual passwords. The password field generally contains `x`, indicating that password information is stored separately in `/etc/shadow`.
+### 5.2 Home Directory
 
-### Why are these files important?
+A home directory is the personal working directory assigned to a Linux user.
 
-A system administrator uses these files to understand how user accounts are configured and to troubleshoot login, authentication and group membership problems.
+For example, a user named `developer` normally has a home directory at `/home/developer`.
 
----
+Users generally store their personal files and configuration settings in their home directories.
 
-## 3. User Authentication and Password Management
+### 5.3 Login Shell
 
-**Authentication** is the process of verifying the identity of a user before allowing access to a Linux system.
+A login shell is the command-line environment provided to a user after login.
 
+Bash (`/bin/bash`) is a commonly used Linux shell.
 
-### Real-world example
+The shell allows users to execute commands and interact with the operating system.
 
-A new employee joins a company and needs access to a Linux server.
+### 5.4 User Password Management
 
-The administrator creates an account and provides the appropriate authentication method and permissions.
+Linux uses password authentication to verify a user's identity.
 
-When the employee leaves the organization, the administrator revokes the access.
+System administrators are responsible for setting, changing and managing user passwords according to organizational security policies.
 
-### System administrator's responsibility
+Passwords should be strong and must not be shared between users.
 
-Maintain secure authentication, manage password policies and ensure that only authorized users can access the server.
+### 5.5 User Modification and Deletion
 
----
+During an employee's lifecycle, an administrator may need to:
 
-## 4. Linux User and Group Relationship
+- Modify account information.
+- Change group membership.
+- Change the login shell.
+- Lock or unlock an account.
+- Delete an account when it is no longer required.
 
-Linux uses **users and groups** to manage access to files, directories and other resources.
+Before deleting an account, administrators should check whether its files or application processes are still needed.
 
-A user represents an individual account. A group represents a collection of users.
+## 6. Linux Groups and User Relationships
 
-Instead of assigning permissions separately to every user, administrators can assign permissions to a group.
+A Linux group is a collection of users used to manage permissions more efficiently.
 
-### Important concepts
+Instead of assigning permissions to every user individually, administrators can assign permissions to a group.
 
-- **UID:** Unique numerical identification of a user.
-- **GID:** Numerical identification of a group.
-- **Primary group:** The main group associated with a user. Files created by the user normally inherit this group as their group ownership.
-- **Secondary groups:** Additional groups that provide the user with access to resources.
-- **Group membership:** Defines which groups a user belongs to.
+Linux users can belong to:
 
-### Real-world example
+- **Primary group:** The main group associated with the user account.
+- **Supplementary groups:** Additional groups that provide access to shared resources.
 
-Suppose an organization has five developers who need access to the same application directory.
+### Example: Developer Team
 
-The administrator creates a `developers` group and adds all five users to that group.
+Imagine a company has five developers working on the same application.
 
-The administrator then grants the required directory permissions to the group.
+Instead of granting permissions individually to all five users, the administrator can create a group named `developers` and add the users to it.
 
-All five developers can access the directory according to those permissions.
+The required directory permissions can then be assigned to that group.
 
-### Why are groups important?
+This makes permission management easier and more consistent.
 
-- Simplify permission management.
-- Avoid assigning permissions individually.
-- Make team-based access easier.
-- Help administrators manage large numbers of users.
+### Sudo Group in Ubuntu
 
-**System administrator's responsibility:** Organize users into appropriate groups and provide only the access required for their jobs.
+Ubuntu commonly uses a group named `sudo` to grant administrative privileges.
 
----
+Users who are authorized through the sudo group can execute permitted administrative commands.
 
-## 5. Linux Directory Management
+Adding a user to this group gives significant privileges. Therefore, membership should be granted only when required.
 
-Linux uses a **hierarchical filesystem structure** to organize files and directories.
+## 7. Sudoers Configuration and Passwordless Sudo
 
-The top-level directory is called the root directory, represented by `/`.
+### 7.1 What is the sudoers file?
 
-All other directories and files exist under this root directory.
+The sudoers file defines which users and groups can execute commands with elevated privileges.
 
-Unlike Windows, Linux does not organize its filesystem using drive letters such as C: or D:.
+The main configuration file is:
 
-### Important Linux directories
+`/etc/sudoers`
 
-| Directory | Purpose |
-|---|---|
-| `/` | The top-level directory of the entire Linux filesystem. |
-| `/home` | Contains home directories of regular users. |
-| `/root` | Home directory of the root user. |
-| `/etc` | Contains system-wide configuration files. |
-| `/bin` | Contains essential command binaries. On modern Ubuntu systems, this is commonly linked to `/usr/bin`. |
-| `/usr/bin` | Contains many installed user commands and application binaries. |
-| `/var` | Stores data that changes during system operation, such as logs, caches and application data. |
-| `/tmp` | Stores temporary files. |
-| `/opt` | Commonly used for additional or third-party application software. |
-| `/dev` | Contains device files representing hardware and virtual devices. |
+It can define:
 
-### Real-world example
+- Which users can use sudo.
+- Which commands they can execute.
+- Which target users they can run commands as.
+- Whether password authentication is required.
 
-Suppose a company deploys a web application on an Ubuntu server.
+### 7.2 Understanding visudo
 
-The administrator may organize the application files under a dedicated application directory, store configuration files in suitable configuration locations and monitor application logs under the appropriate log directory.
+`visudo` is a utility used to safely edit the sudoers configuration.
 
-### System administrator's responsibility
+It checks the configuration syntax before saving changes, helping prevent errors that could affect administrative access.
 
-- Maintain an organized directory structure.
-- Provide correct ownership and permissions.
-- Protect important system directories.
-- Monitor directory and filesystem usage.
-- Keep application data organized and backed up.
+Administrators should use `visudo` instead of directly editing the sudoers file with an ordinary text editor.
 
----
+### 7.3 Passwordless Sudo
 
-## 6. Root User and Administrator Privileges
+Normally, sudo may request a user's password before executing an administrative command.
 
-Linux has a special administrative account called **root**.
+Passwordless sudo allows an authorized user to execute configured commands without entering a password.
 
-The root user has extensive privileges and can perform almost all administrative operations on the operating system.
+This is sometimes used in automation, CI/CD pipelines and controlled system administration tasks.
 
-A regular user has limited permissions and cannot normally modify protected system files or perform administrative tasks.
+However, unrestricted passwordless sudo gives a user root-equivalent access without password confirmation.
 
-### Important concepts
-
-**Regular user:**
-
-- Used for normal daily activities.
-- Has limited permissions.
-- Can access files and resources permitted to that user.
-
-**Root user:**
-
-- Has administrative privileges.
-- Can create and remove user accounts.
-- Can install software.
-- Can modify system configuration.
-- Can manage services and system resources.
-
-**sudo:**
-
-Allows an authorized user to execute commands with elevated privileges without permanently working as the root user.
-
-**Root shell:**
-
-An administrative command-line session where commands are executed with root privileges.
-
-**Login shell:**
-
-A shell started as a login session. It loads the target user's login environment, including relevant environment variables and normally their home directory.
-
-
-### Understanding User Switching and Root Access
-
-Linux provides different ways to switch between users and obtain administrative privileges.
-
-A system administrator should understand the difference between `sudo`, `su`, and the different sudo shell options.
-
-#### 1. sudo -i – Login Shell as Root
-
-This starts a login shell as the root user.
-
-**What happens?**
-
-- Switches the current user to root.
-- Loads the root user's login environment.
-- Changes the working directory to the root user's home directory (`/root`).
-- Provides an interactive root shell.
-
-**When is it used?**
-
-When an administrator needs to perform multiple administrative operations in a root login session.
-
-#### 2. sudo -s – Root Shell
-
-This starts an interactive shell with root privileges.
-
-**What happens?**
-
-- Switches the effective user to root.
-- Starts an interactive shell.
-- Normally retains the current working directory.
-- Does not provide the same full login environment as `sudo -i`.
-
-**When is it used?**
-
-When an administrator needs a temporary root shell without starting a full root login environment.
-
-#### 3. sudo -iu username – Login Shell as Another User
-
-This starts a login shell as the specified user.
-
-**What happens?**
-
-- Switches to the specified user.
-- Loads that user's login environment.
-- Changes the working directory to that user's home directory.
-- Provides an interactive shell as that user.
-
-**Real-world example:**
-
-Suppose a Linux administrator creates accounts for developers named `jassu` and `mouni`.
-
-The administrator can switch to each account to verify its environment, home directory and access permissions.
-
-**When is it used?**
-
-When an administrator needs to test an application or verify permissions from another user's perspective.
-
-#### 4. su – Switch User
-
-The `su` command means **Substitute User** (also commonly called Switch User).
-
-It allows one user to switch to another user account.
-
-If no username is specified, it normally attempts to switch to root.
-
-**Important concepts:**
-
-- `su username` switches to the specified user but normally keeps much of the current environment and working directory.
-- `su - username` starts a login shell and loads the target user's login environment.
-- Switching to another user's account generally requires that user's password.
-- Switching to root using `su` normally requires the root password.
-- On Ubuntu, the root account is commonly locked for direct password login by default. Therefore, `sudo` is commonly used for administrative access.
-
-### Difference Between sudo -i, sudo -s, sudo -iu and su
-
-| Command | Purpose | Login environment | Working directory |
-|---|---|---|---|
-| `sudo -i` | Opens a root login shell. | Root login environment | `/root` |
-| `sudo -s` | Opens a root shell. | Not a full login environment | Normally remains unchanged |
-| `sudo -iu username` | Opens a login shell as another user. | Target user's login environment | Target user's home |
-| `su username` | Switches to another user. | Normally retains much of the current environment | Normally remains unchanged |
-| `su - username` | Switches to another user with a login shell. | Target user's login environment | Target user's home |
-| `su` | Attempts to switch to root. | Normally retains much of the current environment | Normally remains unchanged |
-| `su -` | Starts a root login shell. | Root login environment | `/root` |
-
-**Important:** The exact shell and environment behavior can depend on the target user's shell configuration and system settings.
-
-### Understanding sudo and su
-
-**sudo:**
-
-- Runs commands or starts a shell with elevated privileges.
-- Uses the current user's sudo authorization.
-- Commonly used on Ubuntu servers.
-- Does not require the root password when the user is authorized and the configured authentication requirements are satisfied.
-
-**su:**
-
-- Switches to another user account.
-- Normally authenticates using the target user's password.
-- Does not automatically grant administrative privileges unless the target account has them.
-
-
-### Why should we avoid using root all the time?
-
-Using root for every operation is risky.
-
-For example, accidentally deleting an important system directory as root can damage the operating system.
-
-### Real-world example
-
-A developer normally works using a regular account. When software installation or system configuration is required, the developer uses authorized administrative privileges.
-
-### Best practice
-
-Use a regular account for everyday work and obtain root privileges only when necessary.
-
----
-
-## 7. Linux Sudo Configuration
-
-Linux provides the **sudo mechanism** to control which users are allowed to perform administrative operations.
-
-Administrators can define which users can execute commands, which privileges they receive and which target users they can act as.
-
-The main sudo configuration is maintained in `/etc/sudoers`.
-
-Additional configuration files can be maintained under `/etc/sudoers.d/`.
-
-### Important concepts
-
-- **sudoers file:** Defines rules for administrative access.
-- **visudo:** A utility used to safely edit sudo configuration and check its syntax.
-- **sudo group:** On Ubuntu, members of this group are commonly granted administrative access through the default sudoers configuration.
-- **Syntax validation:** Checks whether sudo configuration files contain valid rules.
-- **Least privilege:** Gives each user only the permissions required to perform their responsibilities.
-
-### Real-world example
-
-Suppose a company has a developer who needs to restart an application service.
-
-The administrator may configure suitable permissions for that operation instead of providing unrestricted root access.
-
-### Why is sudo configuration important?
-
-Incorrect sudo configuration can prevent authorized users from obtaining administrative privileges.
-
-It can also accidentally grant excessive permissions to unauthorized users.
-
-### System administrator's responsibility
-
-- Review administrative access regularly.
-- Grant permissions only to authorized users.
-- Use `visudo` when modifying sudo configuration.
-- Validate configuration changes.
-- Follow the principle of least privilege.
-
----
+**Security recommendation:** Grant passwordless sudo only when necessary. Prefer allowing specific commands instead of granting unrestricted access.
 
 ## 8. Linux Package Management
 
-Linux software is distributed through **packages**.
+Package management is the process of installing, updating, configuring and removing software in Linux.
 
-A package contains an application and the files required to install and run it.
+Ubuntu uses **APT (Advanced Package Tool)** to manage software packages.
 
-Ubuntu uses the **APT (Advanced Package Tool)** package management system to manage software.
+### 8.1 What is a Package?
 
-APT communicates with configured software repositories to find, download and install packages.
+A package is a collection of software files and metadata required to install and manage an application or utility.
 
-### Important concepts
+Examples:
 
-**Package:**
-
-A software unit that can be installed on a Linux system.
-
-**Package repository:**
-
-A software source from which Linux downloads available packages.
-
-**Package index:**
-
-Information about available packages, including their names and versions.
-
-**Installation:**
-
-The process of adding software to the operating system.
-
-**Update:**
-
-Refreshes the local package index so the system knows about the latest available package information.
-
-**Upgrade:**
-
-Installs newer available versions of already installed packages.
-
-**Removal:**
-
-Uninstalls software from the system. Depending on the removal method, configuration files may remain.
-
-**Dependency:**
-
-Another package required for an application to work correctly.
-
-### Common software used by Linux administrators
-
-| Software | Purpose |
+| Package | Purpose |
 |---|---|
-| Nginx | Web server and reverse proxy. |
-| Git | Version control system. |
-| Curl | Transfers data using URLs. |
-| Wget | Downloads files from the internet. |
-| Htop | Interactive process monitoring tool. |
-| Lsof | Displays open files and associated processes. |
+| Git | Version control |
+| curl | Communicating with URLs and web services |
+| wget | Downloading files |
+| htop | Interactive process monitoring |
+| Nginx | Web server and reverse proxy |
+| lsof | Identifying open files and network connections |
 
-### Real-world example
+### 8.2 APT Package Repositories
 
-A DevOps engineer prepares a new Ubuntu server for application deployment.
+A software repository is a location where Linux packages and package information are stored.
 
-The engineer installs Git to manage source code, Nginx to serve the application and other required tools for administration.
+APT uses configured repositories to find software, check available versions and download required packages.
 
-### System administrator's responsibility
+### 8.3 Package Index Update
 
-- Install required software.
-- Keep software and security updates current.
-- Remove unnecessary packages.
-- Manage package dependencies.
-- Verify installed software versions.
+APT maintains local information about available packages.
 
----
+Updating the package index refreshes this information from configured repositories.
+
+**Important:** Updating package indexes does not itself upgrade installed software.
+
+### 8.4 Package Upgrade
+
+Package upgrade installs newer available versions of software that is already installed.
+
+System administrators should review upgrades and consider application compatibility before applying them to production servers.
+
+### 8.5 Package Installation
+
+APT can install software and automatically resolve many required dependencies.
+
+For example, a DevOps engineer may install Git for source-code management and Nginx to host a web application.
+
+### 8.6 Package Search and Information
+
+APT allows administrators to search for available packages and inspect package details.
+
+Package information can include:
+
+- Package description.
+- Available version.
+- Dependencies.
+- Installation information.
+
+### 8.7 Package Removal
+
+When software is no longer required, administrators can remove it.
+
+There is an important difference:
+
+- **Remove:** Uninstalls the package but generally retains package-managed configuration files.
+- **Purge:** Removes the package and its package-managed system configuration.
+- **Autoremove:** Removes automatically installed dependencies that are no longer required.
+
+Administrators should review the proposed removal list before confirming.
 
 ## 9. Software Version Checking
 
-Every software application has a version that identifies its particular release.
+Software version checking is an important system administration activity.
 
-For example, Git, Nginx, Python and Docker have different versions.
+Administrators must know which versions of tools and applications are installed on a server.
 
-Version checking is important before installing, configuring or deploying applications.
+For example:
 
-### Why is version checking important?
+- Git version for source-code management.
+- Nginx version for web hosting.
+- curl version for API communication.
+- Ubuntu version for operating system identification.
 
-1. **Compatibility:** Applications may require specific software versions.
-2. **Troubleshooting:** Helps identify problems caused by incompatible versions.
-3. **Verification:** Confirms that software was installed successfully.
-4. **Security:** Helps identify outdated versions that may contain known vulnerabilities.
-5. **Deployment:** Ensures development and production environments use compatible software.
+Version information is useful for:
 
-### Real-world example
+- Troubleshooting compatibility issues.
+- Identifying outdated software.
+- Planning software upgrades.
+- Checking application requirements.
+- Investigating security vulnerabilities.
 
-Suppose an application requires a particular Python version.
+In DevOps environments, maintaining supported software versions is an important part of server maintenance.
 
-Before deploying the application, the DevOps engineer checks the installed Python version to ensure that the server supports the application.
+## 10. Linux Service Management
 
-**System administrator's responsibility:** Maintain supported software versions and plan upgrades without affecting running applications.
+Linux services are background programs that provide functionality to the operating system or applications.
 
+Examples include:
+
+- Nginx web server.
+- SSH service.
+- Database services.
+- Application backend services.
+
+Ubuntu commonly uses **systemd** to manage system services.
+
+System administrators use service management to:
+
+- Start a service.
+- Stop a service.
+- Restart a service.
+- Reload service configuration.
+- Check service status.
+- Enable automatic startup during system boot.
+- Disable automatic startup.
+
+### Start vs Enable
+
+These two operations have different purposes:
+
+- **Start:** Runs the service immediately.
+- **Enable:** Configures the service to start automatically during system boot.
+
+A service can be running without being enabled for automatic startup.
+
+### Real-time DevOps example
+
+Suppose a company hosts its website using Nginx on an EC2 instance.
+
+The DevOps engineer must ensure that:
+
+- Nginx is installed.
+- The service is running.
+- The service starts automatically after a server reboot.
+- The service is responding to requests.
+
+Service management is therefore an essential responsibility of a Linux administrator.
 
 
 # Linux System Administration – Today's Practical Commands
