@@ -490,4 +490,3 @@ sudo usermod -d /home/mon -m mon
 | `w` – Write | Create, delete or rename entries, subject to execute permission |
 | `x` – Execute | Enter the directory and access entries when other permissions allow |
 
-**Note:** All terminal outputs are sample outputs. User IDs, group IDs, timestamps, directory contents and permissions may differ on your Ubuntu EC2 instance.
