@@ -1,7 +1,7 @@
 ## Practical on Linux System Administration – Process Management, System Monitoring and Log Management
 
 
-#### Linux System Administration – Process Management, System Monitoring and Log Management
+### Linux System Administration – Process Management, System Monitoring and Log Management
 ````bash
 pwd
 # Purpose: Display the absolute path of the current working directory.
@@ -19,7 +19,7 @@ clear
 # Terminal screen becomes clear.
 # Note: Does not delete command history or files.
 ````
-#### Linux Process Management – ps Command
+### Linux Process Management – ps Command
 A process is an executing instance of a program. Every Linux process has a Process ID (PID).
 ````
 ps
@@ -102,7 +102,7 @@ ps aux --sort=-%mem | head
 | STAT       | Process state                   |
 | CMD        | Executed command                |
 
-#### Display Processes in Tree Structure
+### Display Processes in Tree Structure
 ````text
 pstree
 
@@ -121,7 +121,7 @@ pstree
 - Other processes can be started by parent processes.
 - pstree helps administrators understand parent-child process relationships.
 
-#### 4. Nginx Process and Service Management
+### 4. Nginx Process and Service Management
 Nginx is a web server commonly used to serve websites and act as a reverse proxy.
 ````bash
 nginx --version
@@ -159,7 +159,7 @@ pgrep -a nginx
 # 1701 nginx: worker process
 ````
 
-#### 5. Real-Time Process Monitoring – top and htop
+### 5. Real-Time Process Monitoring – top and htop
 ````bash
 top
 # Purpose: Display real-time process and system resource information.
@@ -204,7 +204,7 @@ htop
 | Usually preinstalled                | May need installation                       |
 | Supports process monitoring         | Supports searching, filtering and tree view |
 
-#### 6. Linux Signals and Process Termination – kill
+### 6. Linux Signals and Process Termination – kill
 A signal is a notification sent to a process to request an action, such as termination or reloading.
 
 ````
@@ -257,7 +257,7 @@ killall nginx
 
 **Important:** Prefer **kill -15 PID** before **kill -9 PID**. SIGTERM gives the application an opportunity to close files and release resources. SIGKILL does not allow the process to perform cleanup.
 
-#### 7. Foreground and Background Process Management
+### 7. Foreground and Background Process Management
 
 Linux allows users to execute processes in the foreground or background.
 
@@ -271,7 +271,7 @@ Linux allows users to execute processes in the foreground or background.
 
 Note: nohup does not automatically make a process a fully managed service. For production applications, use systemd or another process manager.
 
-##### 7.1 Foreground Process
+#### 7.1 Foreground Process
 ````bash
 sleep 500
 # Purpose: Start a process that waits for 500 seconds.
@@ -303,7 +303,7 @@ sleep 500
 # Output:
 # No output while running.
 ````
-##### 7.2 Background Process with & symbol we will achieve this
+#### 7.2 Background Process with & symbol we will achieve this
 
 ````bash
 sleep 100 &
@@ -354,7 +354,7 @@ sleep 100 &
 
 ````
 
-##### 7.3 Resume a Stopped Process in the Background
+#### 7.3 Resume a Stopped Process in the Background
 ````bash
 bg
 # Purpose: Resume the most recently stopped job in the background.
@@ -367,7 +367,7 @@ bg
 # [2]+ sleep 200 &
 # Note: If no stopped job is available, the shell reports an error.
 ````
-##### 7.4 Bring a Background Process to the Foreground
+#### 7.4 Bring a Background Process to the Foreground
 `````bash
 
 fg
@@ -389,7 +389,7 @@ fg
 # Displays the command associated with the selected job.
 ``````
 
-##### 7.5 Check Background Jobs
+#### 7.5 Check Background Jobs
 ````bash
 jobs
 
@@ -401,7 +401,7 @@ jobs
 ````
 
 
-##### 7.6 Run a Process After Terminal Disconnection – nohup
+#### 7.6 Run a Process After Terminal Disconnection – nohup
 ````bash
 
 nohup sleep 300 &
@@ -416,7 +416,7 @@ cat nohup.out
 # Output:
 # May display nothing if the process produced no output.
 ````
-#### 8. Memory Monitoring – free
+### 8. Memory Monitoring – free
 
 ````bash
 free
@@ -448,9 +448,9 @@ free -m
 - buff/cache – Memory used for buffers and cache.
 - available – Estimated memory available for new applications without swapping.
 
-#### 9. Disk Usage Monitoring – df and du
+### 9. Disk Usage Monitoring – df and du
 
-#### 9.1 Check Filesystem Space – df
+### 9.1 Check Filesystem Space – df
 
 ````bash
 df -h
@@ -475,7 +475,7 @@ df -i
 
 An inode stores file metadata, including ownership, permissions and pointers to the file's data blocks. A filesystem can run out of inodes even when disk space is still available.
 
-#### 9.2 Check Directory and File Sizes – du
+### 9.2 Check Directory and File Sizes – du
 
 ````bash
 du
@@ -553,7 +553,7 @@ sudo du -sh /var/log
 
 ### 10. System Performance Monitoring – uptime, vmstat and iostat
 
-#### 10.1 uptime
+### 10.1 uptime
 
 ````bash
 
@@ -570,7 +570,7 @@ uptime
 - Third value: Average system load over the last 15 minutes.
 Load average should be interpreted relative to the number of CPU cores. It is not the same as CPU utilization percentage.
 
-#### 10.2 vmstat
+### 10.2 vmstat
 ````bash
 vmstat
 # Purpose: Display virtual memory, CPU, process and system statistics.
@@ -591,7 +591,7 @@ vmstat 2 5
 # Displays 5 reports and exits.
 ````
 
-#### 10.3 Install sysstat
+### 10.3 Install sysstat
 ````bash
 sudo apt update
 # Purpose: Refresh package information before installing software.
@@ -604,7 +604,7 @@ sudo apt install sysstat -y
 # Setting up sysstat ...
 ````
 
-#### 10.4 iostat
+### 10.4 iostat
 
 ````bash
 iostat
@@ -620,7 +620,7 @@ iostat
 
 System administrators monitor log files to investigate application errors and service failures.
 
-#### 11.1 List Files and Navigate to the Working Directory
+### 11.1 List Files and Navigate to the Working Directory
 ````bash
 ls
 # Purpose: List files and directories in the current directory.
@@ -639,7 +639,7 @@ ls
 # app.log  scripts
 ````
 
-#### 11.2 Open and Read an Application Log
+### 11.2 Open and Read an Application Log
 ````bash
 vim app.log
 # Purpose: Create or edit an application log file using Vim.
@@ -696,7 +696,7 @@ sudo journalctl -u nginx -f
 
 ### 12. Inspecting Specific Processes
 
-#### 12.1 Display Process Information
+### 12.1 Display Process Information
 
     
 ````bash
@@ -708,7 +708,7 @@ ps -p 2180 -o pid,ppid,%cpu,%mem,stat,cmd
 # 2180 ...  0.0  0.1 S    sleep 500
 # Note: The PID must exist.
 ````
-#### 12.2 ps Help
+### 12.2 ps Help
 ````bash
 ps --help
 # Purpose: Display help information for the ps command.
@@ -717,7 +717,7 @@ ps --help
 # ps [options]
 # Try 'ps --help all' or 'ps --help simple'
 ````
-#### 12.3 Sort Processes by Memory Usage
+### 12.3 Sort Processes by Memory Usage
 ````bash
 ps aux --sort=-%mem | head
 # Purpose: Display processes sorted by memory usage in descending order.
@@ -771,9 +771,9 @@ jobs
 ````
 ### Practical DevOps Troubleshooting Scenario
 
-#### Scenario: An Nginx web server hosted on an Ubuntu EC2 instance is not responding. As a Linux administrator, investigate the service, process, memory, disk and logs before taking corrective action.
+### Scenario: An Nginx web server hosted on an Ubuntu EC2 instance is not responding. As a Linux administrator, investigate the service, process, memory, disk and logs before taking corrective action.
 
-##### Step 1: Check Nginx service status
+#### Step 1: Check Nginx service status
 ````bash
 sudo systemctl status nginx
 
@@ -785,7 +785,7 @@ sudo systemctl status nginx
 # Or:
 # Active: failed
 ````
-##### Step 2: Check Nginx processes
+#### Step 2: Check Nginx processes
 ````bash
 ps -ef | grep nginx
 
@@ -795,7 +795,7 @@ ps -ef | grep nginx
 # www-data ... nginx: worker process
 
 ````
-##### Step 3: Check HTTP connectivity
+#### Step 3: Check HTTP connectivity
 ````bash
 curl -I http://localhost
 
@@ -803,7 +803,7 @@ curl -I http://localhost
 # Output:
 # HTTP/1.1 200 OK
 ````
-##### Step 4: Check memory
+#### Step 4: Check memory
 ````bash
 free -h
 
@@ -811,7 +811,7 @@ free -h
 # Output:
 # Displays total, used and available memory.
 ````
-##### Step 5: Check disk space
+#### Step 5: Check disk space
 
 ````bash
 df -h
@@ -820,7 +820,7 @@ df -h
 # Displays filesystem usage.
 
 ````
-##### Step 6: Check inode usage
+#### Step 6: Check inode usage
 ````bash
 df -i
 # Purpose: Check whether the filesystem has available inodes.
@@ -828,21 +828,21 @@ df -i
 # Displays total, used and available inodes.
 
 ````
-##### Step 7: Check Nginx logs
+#### Step 7: Check Nginx logs
 ````bash
 sudo journalctl -u nginx -n 20
 # Purpose: Display the latest 20 Nginx service log entries.
 # Output:
 # Displays recent Nginx events and errors.
 ````
-##### Step 8: Restart Nginx if required
+#### Step 8: Restart Nginx if required
 ````bash
 sudo systemctl restart nginx
 # Purpose: Restart the Nginx service.
 # Output:
 # No output if successful.
 ````
-##### Step 9: Verify the service again
+#### Step 9: Verify the service again
 
 ````bash
 sudo systemctl status nginx
