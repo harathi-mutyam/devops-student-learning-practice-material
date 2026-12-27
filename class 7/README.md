@@ -1,4 +1,5 @@
-## Practical Todays class
+## Practical on Linux System Administration – Process Management, System Monitoring and Log Management
+
 
 #### Linux System Administration – Process Management, System Monitoring and Log Management
 ````bash
