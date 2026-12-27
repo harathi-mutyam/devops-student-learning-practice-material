@@ -1,11 +1,6 @@
-# 20. Complete practical exercise for DevOps beginners
-
-Perform this practice in your Linux lab environment. These commands
-create only a temporary test process and do not require stopping any
-production service.
-
 ## Practical Todays class
-## Linux System Administration – Process Management, System Monitoring and Log Management
+
+#### Linux System Administration – Process Management, System Monitoring and Log Management
 ````bash
 pwd
 # Purpose: Display the absolute path of the current working directory.
